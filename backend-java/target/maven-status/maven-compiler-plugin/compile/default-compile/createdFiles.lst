@@ -1,0 +1,17 @@
+com\kodnest\jobportal\controller\ApplicationController.class
+com\kodnest\jobportal\entity\Job.class
+com\kodnest\jobportal\config\CorsConfig.class
+com\kodnest\jobportal\repository\ApplicationRepository.class
+com\kodnest\jobportal\repository\ProgressRepository.class
+com\kodnest\jobportal\controller\ProgressController.class
+com\kodnest\jobportal\controller\HealthController.class
+com\kodnest\jobportal\controller\AuthController.class
+com\kodnest\jobportal\entity\Progress.class
+com\kodnest\jobportal\repository\JobRepository.class
+com\kodnest\jobportal\BackendJavaApplication.class
+com\kodnest\jobportal\config\CorsConfig$1.class
+com\kodnest\jobportal\config\DatabaseSeeder.class
+com\kodnest\jobportal\entity\User.class
+com\kodnest\jobportal\entity\Application.class
+com\kodnest\jobportal\repository\UserRepository.class
+com\kodnest\jobportal\controller\JobController.class
