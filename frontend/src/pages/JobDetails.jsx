@@ -265,10 +265,10 @@ const JobDetails = () => {
 
             <Footer />
 
-            {/* Floating WhatsApp Button */}
-            <a href="https://wa.me/" target="_blank" rel="noreferrer" style={{ position: 'fixed', bottom: '2rem', right: '2rem', width: '60px', height: '60px', borderRadius: '50%', background: '#25D366', color: 'white', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '2rem', boxShadow: '0 4px 15px rgba(37, 211, 102, 0.4)', zIndex: 100, textDecoration: 'none' }}>
-                <i className="fab fa-whatsapp"></i>
-            </a>
+            <button type="button" className="child-avatar-float ai-child-logo" aria-label="AI child assistant" title="AI child assistant">
+                <span className="ai-child-face" aria-hidden="true">🧒</span>
+                <span className="ai-child-badge" aria-hidden="true">AI</span>
+            </button>
         </div>
     );
 };

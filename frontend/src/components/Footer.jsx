@@ -118,10 +118,11 @@ const Footer = () => {
                 </div>
             </div>
 
-            {/* Floating WhatsApp Button */}
-            <a href="https://wa.me/1234567890" target="_blank" rel="noopener noreferrer" className="whatsapp-float" aria-label="Chat on WhatsApp">
-                <i className="fab fa-whatsapp"></i>
-            </a>
+            {/* Dummy Child Profile Button */}
+            <button type="button" className="child-avatar-float ai-child-logo" aria-label="AI child assistant" title="AI child assistant">
+                <span className="ai-child-face" aria-hidden="true">🧒</span>
+                <span className="ai-child-badge" aria-hidden="true">AI</span>
+            </button>
         </footer>
     );
 };
