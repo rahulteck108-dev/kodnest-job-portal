@@ -129,6 +129,7 @@ const TrendingSection = () => {
                     {displayCards.map((card, index) => (
                         <div 
                             key={index}
+                            className="trending-card"
                             onClick={() => navigate(card.link)}
                             style={{
                                 flex: '0 0 350px', // Fixed width for slider items

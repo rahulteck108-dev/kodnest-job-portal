@@ -22,7 +22,7 @@ const SearchBar = () => {
     };
 
     return (
-        <div style={{
+        <div className="job-search-panel" style={{
             background: 'white',
             borderRadius: '16px',
             padding: '2.5rem',

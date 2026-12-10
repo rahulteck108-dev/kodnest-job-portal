@@ -21,8 +21,8 @@ const Home = () => {
                 <TestimonialSection />
 
                 {/* Resume CTA Section */}
-                <section style={{ padding: '5rem 5%', background: 'white' }}>
-                    <div style={{
+                <section className="resume-cta-section" style={{ padding: '5rem 5%', background: 'white' }}>
+                    <div className="resume-cta-card" style={{
                         maxWidth: '1200px', margin: '0 auto', background: '#eff6ff', 
                         borderRadius: '24px', padding: '4rem', display: 'flex', 
                         alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '3rem'

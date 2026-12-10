@@ -11,6 +11,7 @@ const Navbar = () => {
     const [activeJobTab, setActiveJobTab] = useState('locations');
     const [isJobMenuOpen, setIsJobMenuOpen] = useState(false);
     const [isPracticeMenuOpen, setIsPracticeMenuOpen] = useState(false);
+    const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
     useEffect(() => {
         document.documentElement.setAttribute('data-theme', theme);
@@ -29,6 +30,8 @@ const Navbar = () => {
         navigate('/');
     };
 
+    const closeMobileMenu = () => setIsMobileMenuOpen(false);
+
     return (
         <>
         <nav style={{ background: 'var(--card-bg)', borderBottom: '1px solid var(--glass-border)', padding: '0.5rem 5%', position: 'sticky', top: 0, zIndex: 50, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
@@ -39,12 +42,22 @@ const Navbar = () => {
                 </div>
             </div>
             
-            <div className="nav-links" style={{ display: 'flex', gap: '1.2rem', alignItems: 'center', flexWrap: 'wrap' }}>
-                <Link to="/" style={{ color: location.pathname === '/' ? '#026bd6' : 'var(--text-main)', fontWeight: 500, textDecoration: 'none', fontSize: '0.9rem' }}>Home</Link>
+            <button
+                type="button"
+                className={`nav-toggle ${isMobileMenuOpen ? 'open' : ''}`}
+                aria-label="Toggle navigation"
+                aria-expanded={isMobileMenuOpen}
+                onClick={() => setIsMobileMenuOpen(prev => !prev)}
+            >
+                <i className={`fa ${isMobileMenuOpen ? 'fa-times' : 'fa-bars'}`}></i>
+            </button>
+
+            <div className={`nav-links ${isMobileMenuOpen ? 'open' : ''}`} style={{ display: 'flex', gap: '1.2rem', alignItems: 'center', flexWrap: 'wrap' }}>
+                <Link to="/" onClick={closeMobileMenu} style={{ color: location.pathname === '/' ? '#026bd6' : 'var(--text-main)', fontWeight: 500, textDecoration: 'none', fontSize: '0.9rem' }}>Home</Link>
                 
                 {/* Dropdown for Jobs */}
                 <div className="nav-dropdown mega-dropdown" style={{ position: 'relative', cursor: 'pointer' }} onMouseEnter={() => { setIsJobMenuOpen(true); setActiveJobTab('locations'); }} onMouseLeave={() => setIsJobMenuOpen(false)}>
-                    <div onClick={() => { setIsJobMenuOpen(false); navigate('/jobs'); }} style={{ color: location.pathname === '/jobs' ? '#026bd6' : 'var(--text-main)', fontWeight: 500, fontSize: '0.9rem', display: 'flex', alignItems: 'center', gap: '0.3rem', textDecoration: 'none', padding: '0.5rem 0' }}>
+                    <div onClick={() => { setIsJobMenuOpen(false); closeMobileMenu(); navigate('/jobs'); }} style={{ color: location.pathname === '/jobs' ? '#026bd6' : 'var(--text-main)', fontWeight: 500, fontSize: '0.9rem', display: 'flex', alignItems: 'center', gap: '0.3rem', textDecoration: 'none', padding: '0.5rem 0' }}>
                         Jobs <i className="fa fa-chevron-down" style={{ fontSize: '0.7rem' }}></i>
                     </div>
                     
@@ -122,7 +135,7 @@ const Navbar = () => {
                         </div>
                     </div>
                 </div>
-                <Link to="/companies" style={{ color: location.pathname === '/companies' ? '#026bd6' : 'var(--text-main)', fontWeight: 500, textDecoration: 'none', fontSize: '0.9rem' }}>Companies</Link>
+                <Link to="/companies" onClick={closeMobileMenu} style={{ color: location.pathname === '/companies' ? '#026bd6' : 'var(--text-main)', fontWeight: 500, textDecoration: 'none', fontSize: '0.9rem' }}>Companies</Link>
                 
                 {/* Dropdown for Learn / Practice */}
                 <div className="nav-dropdown" style={{ position: 'relative', cursor: 'pointer' }} onMouseEnter={() => setIsPracticeMenuOpen(true)} onMouseLeave={() => setIsPracticeMenuOpen(false)}>
@@ -130,17 +143,27 @@ const Navbar = () => {
                         Practice <i className="fa fa-chevron-down" style={{ fontSize: '0.7rem' }}></i>
                     </span>
                     <div className="dropdown-menu" onClick={() => setIsPracticeMenuOpen(false)} style={{ display: isPracticeMenuOpen ? 'block' : 'none', position: 'absolute', top: '100%', left: 0, background: 'var(--card-bg)', border: '1px solid var(--glass-border)', borderRadius: '8px', boxShadow: '0 4px 15px rgba(0,0,0,0.1)', padding: '0.5rem 0', minWidth: '150px', zIndex: 100 }}>
-                        <Link to="/compiler" style={{ display: 'block', padding: '0.5rem 1rem', color: 'var(--text-main)', textDecoration: 'none', fontSize: '0.9rem' }}>Compiler</Link>
-                        <Link to="/aptitude" style={{ display: 'block', padding: '0.5rem 1rem', color: 'var(--text-main)', textDecoration: 'none', fontSize: '0.9rem' }}>Aptitude</Link>
-                        <Link to="/dsa" style={{ display: 'block', padding: '0.5rem 1rem', color: 'var(--text-main)', textDecoration: 'none', fontSize: '0.9rem' }}>DSA</Link>
-                        <Link to="/technical" style={{ display: 'block', padding: '0.5rem 1rem', color: 'var(--text-main)', textDecoration: 'none', fontSize: '0.9rem' }}>Technical</Link>
-                        <Link to="/hr" style={{ display: 'block', padding: '0.5rem 1rem', color: 'var(--text-main)', textDecoration: 'none', fontSize: '0.9rem' }}>HR Prep</Link>
+                        <Link to="/compiler" onClick={closeMobileMenu} style={{ display: 'block', padding: '0.5rem 1rem', color: 'var(--text-main)', textDecoration: 'none', fontSize: '0.9rem' }}>Compiler</Link>
+                        <Link to="/aptitude" onClick={closeMobileMenu} style={{ display: 'block', padding: '0.5rem 1rem', color: 'var(--text-main)', textDecoration: 'none', fontSize: '0.9rem' }}>Aptitude</Link>
+                        <Link to="/dsa" onClick={closeMobileMenu} style={{ display: 'block', padding: '0.5rem 1rem', color: 'var(--text-main)', textDecoration: 'none', fontSize: '0.9rem' }}>DSA</Link>
+                        <Link to="/technical" onClick={closeMobileMenu} style={{ display: 'block', padding: '0.5rem 1rem', color: 'var(--text-main)', textDecoration: 'none', fontSize: '0.9rem' }}>Technical</Link>
+                        <Link to="/hr" onClick={closeMobileMenu} style={{ display: 'block', padding: '0.5rem 1rem', color: 'var(--text-main)', textDecoration: 'none', fontSize: '0.9rem' }}>HR Prep</Link>
                     </div>
                 </div>
 
-                <Link to="/" style={{ color: 'var(--text-main)', fontWeight: 500, textDecoration: 'none', fontSize: '0.9rem' }}>Courses</Link>
-                <Link to="/blogs" style={{ color: location.pathname === '/blogs' ? '#026bd6' : 'var(--text-main)', fontWeight: 500, textDecoration: 'none', fontSize: '0.9rem' }}>Blogs</Link>
-                <Link to="/faqs" style={{ color: location.pathname === '/faqs' ? '#026bd6' : 'var(--text-main)', fontWeight: 500, textDecoration: 'none', fontSize: '0.9rem' }}>FAQs</Link>
+                <Link to="/" onClick={closeMobileMenu} style={{ color: 'var(--text-main)', fontWeight: 500, textDecoration: 'none', fontSize: '0.9rem' }}>Courses</Link>
+                <Link to="/blogs" onClick={closeMobileMenu} style={{ color: location.pathname === '/blogs' ? '#026bd6' : 'var(--text-main)', fontWeight: 500, textDecoration: 'none', fontSize: '0.9rem' }}>Blogs</Link>
+                <Link to="/faqs" onClick={closeMobileMenu} style={{ color: location.pathname === '/faqs' ? '#026bd6' : 'var(--text-main)', fontWeight: 500, textDecoration: 'none', fontSize: '0.9rem' }}>FAQs</Link>
+                <div className="mobile-auth-links">
+                    {!isLoggedIn ? (
+                        <>
+                            <Link to="/login" onClick={closeMobileMenu}>Log in</Link>
+                            <Link to="/signup" onClick={closeMobileMenu}>Sign Up</Link>
+                        </>
+                    ) : (
+                        <button type="button" onClick={() => { closeMobileMenu(); handleLogout(); }}>Logout</button>
+                    )}
+                </div>
             </div>
             
             <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>
